@@ -1,0 +1,49 @@
+<div class="container py-5">
+    <h1 class="mx-auto p-2 fw-bolder" style="color: #104E64; width: 500px;">Comparateur de gares </h1>
+    <div class="d-flex input-group my-3">
+        <input #champ class="form-control" placeholder="Ajouter une gare..." (keyup.enter)="chercher(champ.value)" aria-label="Recipient’s username" aria-describedby="button-addon2">
+        <button class="btn" type="button" (click)="chercher(champ.value)" id="button-addon2" style="color: white; background-color: #104E64;">Chercher</button>
+    </div>
+    <div class="list-group mb-3">
+        @for (s of suggestions(); track s.id) {
+            <button class="list-group-item list-group-item-action" (click)="ajouter(s)">
+                {{s.nom}} <span class="text-muted"> {{s.commune}} </span>
+            </button>
+        }
+    </div>
+    <p class="text-muted"> {{message()}} </p>
+
+    <div class="mb-4">
+        @for (r of resultats(); track r.gare.id) {
+            <span class="badge text-bg-danger me-2 p-2"> 
+                {{r.gare.nom}} 
+                <button class="btn-close btn-close-white ms-1" (click)="retirer(r.gare.id)"></button>
+            </span>
+        }
+    </div>
+    @if  (resultats().length > 0) {
+        <div class="card shadow-sm p-3 mb-4">
+            <canvas baseChart [data]="graphique()" [type]="'line'"></canvas> <! créer le graphique>
+        </div>
+        <table class="table table-success table-striped-columns table-hover">
+            <thead>
+                <tr>
+                    <th> Année</th>
+                    @for (r of resultats(); track r.gare.id) {
+                        <th>{{r.gare.nom}}</th>
+                    }                   
+                </tr>
+            </thead>
+            <tbody>
+                @for (ligne of resultats()[0].serie; track ligne.annee; let i = $index) {
+                    <tr>
+                        <td> {{ligne.annee}}</td>
+                        @for (r of resultats(); track r.gare.id) {
+                            <td> {{formater(r.serie[i]?.voyageurs) }}</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

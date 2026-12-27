@@ -1,0 +1,37 @@
+<div class="container py-3">
+    @if (gare(); as g) {
+        <h2 class=" fw-bold mx-auto p-2" style="color:#104E64; ">
+            {{g.nom}}
+        </h2>
+        <span class="badge rounded-pill text-bg-info" style="color:white">{{g.segment}}</span>
+        <p class="fw-semibold text-capitalize m-2 ">{{g.commune}} · {{g.departement}} · {{g.region}}</p>
+    }
+    <div class="card shadow-sm p-3 my-4">
+        <canvas baseChart [data]="graphique()" [type]="'line'"></canvas>
+    </div>
+    <h4> Évolution de la fréquentation </h4>
+    <table class="table table-hover table-success table-striped border-light">
+        <thead>
+            <tr>
+                <th> Année</th>
+                <th>Voyageurs</th>
+                <th>Variation (en %) </th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (f of evolution(); track f.annee) {
+                <tr>
+                    <td>{{f.annee}}</td>
+                    <td>{{formater(f.voyageurs)}}</td>
+                    <td>
+                        @if (f.variation !== null) {
+                            {{f.variation}} %
+                        } @else {
+                            -
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

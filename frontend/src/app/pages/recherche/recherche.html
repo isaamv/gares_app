@@ -1,0 +1,23 @@
+<div class="container py-5">
+    <form class="d-flex gap-3 mb-4" (ngSubmit)="valider()">
+        <input class="form-control form-control-lg" name="texte" placeholder="Rechercher une gare..." [(ngModel)]="texte"> 
+        <button class="btn  btn-lg" style="background-color: darkblue; color: #ffffff;" type="submit"> Rechercher </button>
+    </form>
+    @if (chargement()) {<p> En cours de recherche...</p>}
+    @if (echec()) {<div class="alert alert-info"> {{echec()}} </div>}
+
+    <div class="row  g-3">
+        @for(g of resultats(); track g.id) {
+            <div class="col-md-6 ">
+                <a class="card border-light shadow-sm text-decoration-none" [routerLink]="['/gare', g.id]">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            {{g.nom}}
+                        </h3>
+                        <p class="card-text text-secondary"> {{g.commune}} , {{g.departement}} </p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
