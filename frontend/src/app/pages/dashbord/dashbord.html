@@ -1,1 +1,23 @@
-<p>dashbord works!</p>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0 fw-bolder" style="color: #104E64; width: 500px;"> Tableau de bord</h1>
+
+        <select class="form-select" [ngModel]="annee()" (ngModelChange)="annee.set($event); charger()">
+            @for (a of annees(); track a){
+                <option [ngValue]="a"> {{a}}</option>
+            }            
+        </select>
+    </div>
+    @if (donnees(); as d){
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card  border-light shadow-sm h-100" style="background-color: #104E64;">
+                    <div class="card-body">
+                        <p class=" mb-1" style="color: white;"> Voyageurs en {{d.annee}}</p>
+                        <p class=" fs-2 fw-bolder" style="color:white"> {{formater(d.kpis.total)}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

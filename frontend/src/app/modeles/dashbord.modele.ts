@@ -11,7 +11,7 @@ export interface Evolution{
 
 export interface Top10{
     id: number;
-    nom: number;
+    nom: string;
     voyageurs: number;
 }
 
@@ -36,6 +36,6 @@ export interface Dashbord{
     evolution: Evolution[];
     top10: Top10[];
     segments: Segments[];
-    region: Region[];
+    regions: Region[];
     idf: Idf[];
 }
