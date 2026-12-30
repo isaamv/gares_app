@@ -11,13 +11,78 @@
     @if (donnees(); as d){
         <div class="row g-3 mb-4">
             <div class="col-md-4">
-                <div class="card  border-light shadow-sm h-100" style="background-color: #104E64;">
+                <div class="card  border-light shadow-sm h-100" style="background-color: #248c0f;">
                     <div class="card-body">
                         <p class=" mb-1" style="color: white;"> Voyageurs en {{d.annee}}</p>
                         <p class=" fs-2 fw-bolder" style="color:white"> {{formater(d.kpis.total)}}</p>
                     </div>
                 </div>
             </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <p class=" mb-1" style="color:#104E64;"> Année précédente</p>
+                         <p class=" fs-2 fw-bolder" style="color:#104E64"> {{formater(d.kpis.total_precedent)}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <p class="mb-1" style="color: #104E64;"> Variation</p>
+                        @if (d.kpis.variation !== null){
+                            <h3 [class.text-success]="d.kpis.variation >= 0" [class.text-danger]="d.kpis.variation < 0">
+                                {{d.kpis.variation}} %
+                            </h3>
+                        } @else {
+                            <h3> - </h3>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class=" row g-3 mb-4">
+            <div class="col-md-8 ">
+                <div class="card shadow-sm mb-3">
+                    <p class="m-3 fs-4 fw-bolder" style="color: #104E64;"> Evolution du nombre de voyageurs</p>
+                    <canvas baseChart [data]="graphEvolution()" [type]="'line'"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                 <div class="card shadow-sm p-3">
+                    <p class="fw-bolder fs-4" style="color: #104E64;"> Répartition par segment</p>
+                    <canvas baseChart [data]="graphSegments()" [type]="'doughnut'"></canvas>
+                </div>
+            </div>
+        </div>
+         <div class="card shadow-sm p-3 mb-4">
+            <p class="fw-bolder fs-4" style="color: #104E64;"> Top 10 des gares en {{d.annee}}</p>
+            <canvas baseChart [data]="graphTop10()" [type]="'bar'"></canvas>
+         </div>
+         <div class="card shadow-sm p-3">
+            <p class="fw-bolder fs-4" style="color: #104E64;"> Voyageurs par régions</p>
+            <table class="table table-hover table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>
+                            Régions
+                        </th>
+                        <th class="text-end">
+                            Voyageurs
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (r of d.regions; track r.region){
+                        <tr>
+                            <td> {{r.region}}</td>
+                            <td class="text-end"> {{formater(r.voyageurs)}}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     }
 </div>

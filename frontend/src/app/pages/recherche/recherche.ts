@@ -25,11 +25,22 @@ export class Recherche {
     this.route.queryParamMap.subscribe(params => {
       const recherche = params.get('recherche') ??'';
       this.texte = recherche;
-      if (recherche.length >= 2) this.lancer(recherche);
+      if (recherche.trim().length >= 2) {
+        this.lancer(recherche.trim());
+    }else{
+      this.resultats.set([]);
+    }
     });
   }
 
   valider() {
+
+    const recherche = this.texte.trim();
+
+    if (recherche.length < 2) {
+      return;
+    }
+    
     this.router.navigate(['/recherche'], {queryParams: {recherche: this.texte}});
   }
 

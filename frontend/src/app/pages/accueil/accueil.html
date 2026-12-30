@@ -1,1 +1,56 @@
-<p>accueil works!</p>
+<section class="text-white py-5 " style="background-color: #030030;">
+  <div class="container text-center py-4">
+    <h1 class="display-5 fw-bold">Explorez la fréquentation des gares de France !</h1>
+    <p class="lead mb-4">Recherchez une gare, comparez-les et consultez le classement.</p>
+
+    <div class="d-flex gap-2 mx-auto" style="max-width: 600px">
+      <input #champ class="form-control form-control-lg" placeholder="Rechercher une gare…"
+             (keyup.enter)="rechercher(champ.value)">
+      <button class="btn btn-light btn-lg" (click)="rechercher(champ.value)" style="color: #030030;">Rechercher</button>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+    @if (donnees(); as d){
+        <div class=" row g-3 mb-3 text-center">
+            <div class="col-md-8">
+                <div class=" card h-75 shadow-sm" >
+                    <div class=" card-body">
+                        <p class=" mb-1 fs-4" style="color:#104E64;"> Voyageurs en {{d.annee}}</p>
+                        <p class=" fs-2 fw-bolder" style="color:#104E64"> {{formater(d.kpis.total)}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-75 shadow-sm">
+                    <div class="card-body">
+                        <p class=" mb-1 fs-4" style="color:#104E64;"> Gare la plus fréquentée </p>
+                        <h2>{{ d.top10[0].nom }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="mb-3 fs-4 fw-bold" style="color:#104E64;">Les 5 gares les plus fréquentées </p>
+         <div class="list-group mb-5">
+      @for (g of top5(); track g.id; let i = $index) {
+        <a class="list-group-item list-group-item-action d-flex align-items-center gap-3"
+           [routerLink]="['/gare', g.id]">
+          <span class="badge rounded-pill text-bg-info text-white">{{ i + 1 }}</span>
+          <span class="flex-grow-1">{{ g.nom }}</span>
+          <strong>{{ formater(g.voyageurs) }}</strong>
+        </a>
+      }
+    </div>
+    }
+     <div class="row g-3 text-center">
+    <div class="col-md-4">
+      <a class="btn text-white w-100 py-3 fw-bold" style="background-color: #104E64;" routerLink="/dashbord">Tableau de bord</a>
+    </div>
+    <div class="col-md-4">
+      <a class="btn text-white w-100 py-3 fw-bold"  style="background-color: #104E64;" routerLink="/classement">Classement</a>
+    </div>
+    <div class="col-md-4">
+      <a class="btn text-white w-100 py-3 fw-bold" style="background-color: #104E64;" routerLink="/comparaison">Comparateur</a>
+    </div>
+  </div>
+</div>

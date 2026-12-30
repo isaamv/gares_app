@@ -37,17 +37,27 @@ charger(){
 
     this.graphEvolution.set({
       labels: d.evolution.map(l => l.annee),
-      datasets: [{label: 'Voyageurs', data: d.evolution.map(l=> l.voyageurs)}],
+      datasets: [{label: 'Voyageurs', data: d.evolution.map(l=> l.voyageurs),
+        borderColor: '#248c0f',
+        backgroundColor: '#104E64',
+      }],
     });
 
     this.graphTop10.set({
       labels: d.top10.map(g => g.nom),
-      datasets: [{label: 'Voyageurs', data: d.top10.map(g=> g.voyageurs)}],
+      datasets: [{label: 'Voyageurs', data: d.top10.map(g=> g.voyageurs),
+         backgroundColor: '#104E64'
+      }],
     });
 
     this.graphSegments.set({
       labels: d.segments.map(s => s.libelle),
-      datasets: [{data: d.segments.map(s => s.voyageurs)}],
+      datasets: [{data: d.segments.map(s => s.voyageurs),
+        backgroundColor: [
+      '#4998a6',
+      '#2A788E',
+      '#0035a0'],
+      }],
     });
   });
 }
